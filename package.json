@@ -1,0 +1,24 @@
+{
+  "name": "mynmc-payments-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "myNMC student payments backend (Stripe PaymentIntents + webhooks)",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.4.1",
+    "helmet": "^8.0.0",
+    "stripe": "^17.5.0",
+    "zod": "^3.24.1"
+  }
+}

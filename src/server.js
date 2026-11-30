@@ -1,7 +1,7 @@
-import { createApp } from './app.js';
+// Local / long-running server entry point. On Vercel, src/app.js is used directly.
+import app from './app.js';
 import { config } from './config.js';
 
-const app = createApp();
 const server = app.listen(config.port, () => {
   const mode = config.stripeSecretKey.startsWith('sk_live') ? 'LIVE' : 'test';
   console.log(`myNMC payments API listening on :${config.port} (Stripe ${mode} mode)`);

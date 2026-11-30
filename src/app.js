@@ -31,3 +31,7 @@ export function createApp() {
   app.use(errorHandler);
   return app;
 }
+
+// Vercel (and other serverless hosts) import this file and need the app as the default export.
+const app = createApp();
+export default app;

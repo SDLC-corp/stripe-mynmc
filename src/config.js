@@ -14,7 +14,10 @@ if (stripeSecretKey.startsWith('pk_')) {
 export const config = {
   port: Number(process.env.PORT ?? 4242),
   nodeEnv: process.env.NODE_ENV ?? 'development',
-  trustProxy: Number(process.env.TRUST_PROXY ?? 0),
+  // Vercel terminates HTTPS at its edge proxy, so trust one proxy hop there.
+  trustProxy: process.env.VERCEL
+    ? Math.max(1, Number(process.env.TRUST_PROXY || 1))
+    : Number(process.env.TRUST_PROXY || 0),
 
   stripeSecretKey,
   stripeWebhookSecret: required('STRIPE_WEBHOOK_SECRET'),
